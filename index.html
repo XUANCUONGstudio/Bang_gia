@@ -4,350 +4,1002 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Báo Giá Dịch Vụ - Xuân Cương Studio</title>
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Tối ưu tốc độ kết nối trước (Preconnect & DNS-Prefetch) cho font và toàn bộ liên kết ngoài -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://photos.app.goo.gl" crossorigin>
+    <link rel="preconnect" href="https://photos.google.com" crossorigin>
+    <link rel="dns-prefetch" href="//photos.app.goo.gl">
+    <link rel="dns-prefetch" href="//photos.google.com">
+    <link rel="dns-prefetch" href="//lh3.googleusercontent.com">
+    <link rel="dns-prefetch" href="//zalo.me">
+    <link rel="dns-prefetch" href="//www.facebook.com">
+
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+
     <style>
         :root {
-            /* TONE MÀU CAM SỮA / PASTEL DỊU MẮT, KHÔNG CHÓI */
-            --primary-color: #df884b; /* Cam sữa / Cam đất nhạt */
-            --soft-color: #f6d8be; /* Cam pastel cực nhạt cho viền */
-            --text-color: #594433; /* Nâu xám ấm (chữ hiển thị dịu mắt) */
-            --white: #ffffff;
-            --highlight: #c45b27; /* Cam gạch (nhấn mạnh rõ ràng nhưng không bị rực) */
+            --bg-canvas: #FAF7F2;
+            --bg-surface: #FFFFFF;
+            --bg-soft: #F4EFE8;
+            --bg-accent-tint: #FBF6EE;
+            --ink-primary: #1F1A17;
+            --ink-secondary: #5C524B;
+            --ink-muted: #8C8076;
+            --gold: #B07D4F;
+            --gold-dark: #8C5E35;
+            --gold-light: #DFC3A3;
+            --border-hairline: #E8DFD4;
+            --border-strong: #D6C6B4;
+            --luxury-bg: #1B1816;
+            --luxury-surface: #24201D;
+            --luxury-gold: #D9B68C;
+            --luxury-border: rgba(217, 182, 140, 0.28);
+            --radius-sm: 10px;
+            --radius-md: 16px;
+            --radius-lg: 22px;
+            --shadow-card: 0 12px 32px -12px rgba(31, 26, 23, 0.08), 0 2px 6px rgba(31, 26, 23, 0.03);
+            --shadow-hover: 0 20px 44px -14px rgba(140, 94, 53, 0.16), 0 4px 12px rgba(31, 26, 23, 0.05);
+            --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+            --font-sans: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
         }
-        
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-text-size-adjust: 100%;
+        }
+
         body {
-            font-family: 'Nunito', sans-serif;
-            /* Nền chuyển từ cam sữa siêu nhạt sang trắng ngà ấm */
-            background: linear-gradient(to bottom, #fbe9da 0%, #fcf9f5 100%);
-            background-attachment: fixed; 
-            color: var(--text-color);
+            font-family: var(--font-sans);
+            background-color: var(--bg-canvas);
+            background-image:
+                radial-gradient(ellipse 80% 50% at 50% -10%, rgba(176, 125, 79, 0.11), transparent 65%),
+                radial-gradient(ellipse 60% 45% at 100% 100%, rgba(223, 195, 163, 0.16), transparent 60%);
+            background-attachment: fixed;
+            color: var(--ink-primary);
             margin: 0;
             padding: 0;
             line-height: 1.6;
-            font-size: 17.5px; 
-        }
-
-        /* Lớp tạo đám mây chìm */
-        .clouds-bg {
-            position: fixed;
-            top: 0; left: 0; right: 0; bottom: 0;
-            pointer-events: none; 
-            background: 
-                radial-gradient(circle at 10% 15%, rgba(255,255,255,0.7) 120px, transparent 121px),
-                radial-gradient(circle at 25% 10%, rgba(255,255,255,0.7) 150px, transparent 151px),
-                radial-gradient(circle at 85% 85%, rgba(255,255,255,0.7) 140px, transparent 141px),
-                radial-gradient(circle at 75% 95%, rgba(255,255,255,0.7) 160px, transparent 161px),
-                radial-gradient(circle at 95% 75%, rgba(255,255,255,0.7) 100px, transparent 101px),
-                radial-gradient(circle at -5% 50%, rgba(255,255,255,0.6) 180px, transparent 181px);
-            z-index: -1;
-        }
-
-        .app-container {
-            max-width: 900px;
-            margin: 0 auto;
-            min-height: 100vh;
-            padding: 0 15px 50px;
+            font-size: 15.5px;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
         }
 
         button, a {
             cursor: pointer;
+            touch-action: manipulation;
             -webkit-tap-highlight-color: transparent;
+            font-family: inherit;
         }
 
-        /* HEADER & LOGO TEXT */
+        .app-container {
+            max-width: 1040px;
+            margin: 0 auto;
+            min-height: 100vh;
+            padding: 0 20px 72px;
+        }
+
+        /* ================= HEADER ================= */
         .header {
             text-align: center;
-            padding: 40px 20px 20px;
+            padding: 48px 16px 32px;
+            position: relative;
         }
-        .header h1 {
-            font-size: 3em; 
-            color: var(--highlight);
-            font-weight: 900;
+
+        .studio-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.24em;
             text-transform: uppercase;
-            text-shadow: 2px 2px 0px rgba(255,255,255,0.9), 4px 4px 15px rgba(223, 136, 75, 0.2);
-            margin: 0 0 15px 0;
-            letter-spacing: 1.5px;
+            color: var(--gold-dark);
+            margin-bottom: 12px;
         }
+
+        .studio-eyebrow::before,
+        .studio-eyebrow::after {
+            content: '';
+            width: 24px;
+            height: 1px;
+            background: var(--gold-light);
+        }
+
+        .header h1 {
+            font-family: var(--font-serif);
+            font-size: clamp(2rem, 5vw, 3.1rem);
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            color: var(--ink-primary);
+            margin: 0 0 10px;
+            line-height: 1.15;
+            text-transform: uppercase;
+        }
+
+        .studio-subtitle {
+            font-size: 0.92rem;
+            color: var(--ink-muted);
+            margin: 0 0 24px;
+            font-weight: 400;
+            letter-spacing: 0.02em;
+        }
+
         .contact-links {
             display: flex;
             justify-content: center;
             flex-wrap: wrap;
-            gap: 12px;
-            margin-top: 15px;
+            gap: 10px;
         }
-        .btn-link {
-            padding: 10px 22px;
-            border-radius: 25px;
-            text-decoration: none;
-            font-weight: 700;
-            font-size: 1em; 
-            color: white;
-            transition: all 0.3s;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
-        }
-        .btn-zalo { background-color: #0068ff; }
-        .btn-fb { background-color: #1877f2; }
-        .btn-fanpage { background-color: var(--primary-color); }
-        .btn-link:hover { transform: translateY(-2px); filter: brightness(1.05); }
 
-        /* MÀN HÌNH CHÍNH (MENU) */
+        .btn-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 18px;
+            border-radius: 999px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.875rem;
+            color: var(--ink-primary);
+            background: var(--bg-surface);
+            border: 1px solid var(--border-hairline);
+            box-shadow: 0 2px 8px rgba(31, 26, 23, 0.04);
+            transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn-link svg {
+            width: 16px;
+            height: 16px;
+            flex-shrink: 0;
+        }
+
+        .btn-link:hover {
+            transform: translateY(-2px);
+            border-color: var(--gold);
+            box-shadow: 0 8px 20px -6px rgba(140, 94, 53, 0.18);
+        }
+
+        .btn-zalo {
+            background: var(--ink-primary);
+            color: #FAF7F2;
+            border-color: var(--ink-primary);
+        }
+
+        .btn-zalo:hover {
+            background: var(--gold-dark);
+            border-color: var(--gold-dark);
+            color: #FFFFFF;
+        }
+
+        .header-divider {
+            max-width: 120px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
+            margin: 30px auto 0;
+        }
+
+        /* ================= HOME MENU ================= */
+        .home-section {
+            animation: fadeUp 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .home-intro {
+            text-align: center;
+            font-size: 0.82rem;
+            text-transform: uppercase;
+            letter-spacing: 0.18em;
+            color: var(--ink-muted);
+            font-weight: 600;
+            margin: 6px 0 22px;
+        }
+
         .home-menu {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+            max-width: 820px;
+            margin: 0 auto;
+        }
+
+        .menu-btn {
+            position: relative;
+            width: 100%;
+            padding: 24px 24px;
+            text-align: left;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-hairline);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-card);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease, box-shadow 0.24s ease;
+            overflow: hidden;
+        }
+
+        .menu-btn::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(180deg, var(--gold), var(--gold-light));
+            opacity: 0;
+            transition: opacity 0.24s ease;
+        }
+
+        .menu-btn:hover {
+            transform: translateY(-3px);
+            border-color: var(--gold-light);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .menu-btn:hover::before {
+            opacity: 1;
+        }
+
+        .menu-btn:last-child:nth-child(odd) {
+            grid-column: 1 / -1;
+            max-width: 402px;
+            justify-self: center;
+        }
+
+        .menu-btn-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            min-width: 0;
+        }
+
+        .menu-icon-wrap {
+            width: 46px;
+            height: 46px;
+            border-radius: 12px;
+            background: var(--bg-accent-tint);
+            border: 1px solid var(--border-hairline);
+            color: var(--gold-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: background-color 0.24s ease, color 0.24s ease, border-color 0.24s ease;
+        }
+
+        .menu-btn:hover .menu-icon-wrap {
+            background: var(--ink-primary);
+            border-color: var(--ink-primary);
+            color: var(--luxury-gold);
+        }
+
+        .menu-icon-wrap svg {
+            width: 21px;
+            height: 21px;
+        }
+
+        .menu-text {
             display: flex;
             flex-direction: column;
-            gap: 20px;
-            padding: 20px;
-            align-items: center;
-        }
-        .menu-btn {
-            width: 100%;
-            max-width: 450px;
-            padding: 22px;
-            font-size: 1.45em; 
-            font-weight: 800;
-            font-family: 'Nunito', sans-serif;
-            color: var(--highlight);
-            background: rgba(255, 255, 255, 0.95);
-            border: 3px solid var(--white);
-            border-radius: 25px;
-            transition: all 0.3s ease;
-            box-shadow: 0 10px 25px rgba(223, 136, 75, 0.15);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            backdrop-filter: blur(5px);
-        }
-        .menu-btn:hover {
-            background: linear-gradient(135deg, #df884b 0%, #eab288 100%);
-            color: var(--white);
-            transform: scale(1.02);
-            border-color: var(--white);
+            gap: 3px;
         }
 
-        /* CÁC TRANG CHI TIẾT */
+        .menu-title {
+            font-family: var(--font-serif);
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--ink-primary);
+            line-height: 1.3;
+        }
+
+        .menu-meta {
+            font-size: 0.8rem;
+            color: var(--ink-muted);
+            font-weight: 400;
+        }
+
+        .menu-arrow {
+            width: 34px;
+            height: 34px;
+            border-radius: 999px;
+            border: 1px solid var(--border-hairline);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold-dark);
+            flex-shrink: 0;
+            transition: transform 0.24s ease, background-color 0.24s ease, color 0.24s ease, border-color 0.24s ease;
+        }
+
+        .menu-btn:hover .menu-arrow {
+            transform: translateX(3px);
+            background: var(--gold);
+            border-color: var(--gold);
+            color: #FFFFFF;
+        }
+
+        .menu-arrow svg {
+            width: 15px;
+            height: 15px;
+        }
+
+        /* ================= CATEGORY VIEW ================= */
         .category-view {
             display: none;
-            animation: fadeIn 0.4s ease-in-out;
+            animation: fadeUp 0.32s cubic-bezier(0.22, 1, 0.36, 1);
         }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(15px); }
+
+        .category-view.is-active {
+            display: block;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(12px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
-        .top-bar {
+        /* Sticky Quick Nav */
+        .sticky-nav {
+            position: sticky;
+            top: 10px;
+            z-index: 30;
             display: flex;
             align-items: center;
-            margin-bottom: 25px;
-        }
-        .back-btn {
-            background: var(--white);
-            border: none;
-            padding: 12px 22px;
-            border-radius: 20px;
-            font-family: 'Nunito', sans-serif;
-            font-weight: 800;
-            font-size: 1em;
-            color: var(--primary-color);
-            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
-            transition: all 0.2s;
-        }
-        .back-btn:hover { background: var(--primary-color); color: white; }
-        .category-title {
-            flex-grow: 1;
-            text-align: center;
-            color: var(--highlight);
-            font-size: 2.2em; 
-            font-weight: 900;
-            margin: 0;
-            text-transform: uppercase;
-            text-shadow: 2px 2px 4px rgba(255,255,255,0.8);
+            gap: 10px;
+            padding: 8px 10px;
+            margin-bottom: 26px;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid var(--border-hairline);
+            border-radius: 999px;
+            box-shadow: 0 8px 24px -10px rgba(31, 26, 23, 0.12);
         }
 
-        /* NÚT XEM ẢNH THAM KHẢO */
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--bg-soft);
+            border: 1px solid transparent;
+            padding: 8px 14px;
+            border-radius: 999px;
+            font-weight: 600;
+            font-size: 0.84rem;
+            color: var(--ink-primary);
+            flex-shrink: 0;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .back-btn svg {
+            width: 15px;
+            height: 15px;
+        }
+
+        .back-btn:hover {
+            background: var(--ink-primary);
+            color: #FAF7F2;
+        }
+
+        .quick-tabs {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            overflow-x: auto;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+            flex: 1;
+            padding-right: 4px;
+        }
+
+        .quick-tabs::-webkit-scrollbar {
+            display: none;
+        }
+
+        .quick-tab {
+            border: none;
+            background: transparent;
+            color: var(--ink-secondary);
+            font-size: 0.83rem;
+            font-weight: 500;
+            padding: 7px 14px;
+            border-radius: 999px;
+            white-space: nowrap;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .quick-tab:hover {
+            background: var(--bg-soft);
+            color: var(--ink-primary);
+        }
+
+        .quick-tab.active {
+            background: var(--ink-primary);
+            color: var(--luxury-gold);
+            font-weight: 600;
+        }
+
+        .category-header {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .category-title {
+            font-family: var(--font-serif);
+            color: var(--ink-primary);
+            font-size: clamp(1.75rem, 4vw, 2.35rem);
+            font-weight: 600;
+            margin: 0 0 6px;
+            letter-spacing: 0.04em;
+        }
+
+        /* ================= REF GALLERY BANNER ================= */
         .ref-container {
-            margin-bottom: 35px;
-            background: rgba(255, 255, 255, 0.7);
-            padding: 18px;
-            border-radius: 20px;
-            box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.8);
+            margin-bottom: 30px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-hairline);
+            border-radius: var(--radius-md);
+            padding: 18px 22px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 14px;
+            box-shadow: 0 4px 16px -8px rgba(31, 26, 23, 0.06);
         }
-        .ref-container p {
-            text-align: center; 
-            font-weight: 800; 
-            font-size: 1.1em;
-            color: var(--highlight); 
-            margin: 0 0 15px 0;
+
+        .ref-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 0;
+            font-size: 0.92rem;
+            font-weight: 500;
+            color: var(--ink-secondary);
         }
+
+        .ref-label-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            background: var(--bg-accent-tint);
+            color: var(--gold-dark);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .ref-label-icon svg {
+            width: 17px;
+            height: 17px;
+        }
+
         .ref-links {
             display: flex;
-            justify-content: center;
-            gap: 15px;
+            align-items: center;
+            gap: 10px;
             flex-wrap: wrap;
         }
+
         .ref-links a {
-            background: var(--white);
-            color: var(--highlight);
-            padding: 14px 22px;
-            border-radius: 20px;
-            text-decoration: none;
-            font-weight: 800;
-            font-size: 1.05em;
-            box-shadow: 0 5px 15px rgba(223, 136, 75, 0.15);
-            border: 2px solid var(--primary-color);
-            transition: all 0.3s;
-            display: flex;
+            display: inline-flex;
             align-items: center;
             gap: 8px;
-        }
-        .ref-links a:hover {
-            background: linear-gradient(135deg, #df884b 0%, #eab288 100%);
-            color: var(--white);
-            transform: translateY(-3px);
-            border-color: var(--white);
+            background: var(--bg-accent-tint);
+            color: var(--gold-dark);
+            padding: 10px 18px;
+            border-radius: 999px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.88rem;
+            border: 1px solid var(--gold-light);
+            transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
         }
 
-        /* STYLE THẺ BẢNG GIÁ */
+        .ref-links a svg {
+            width: 15px;
+            height: 15px;
+            flex-shrink: 0;
+        }
+
+        .ref-links a:hover {
+            background: var(--gold-dark);
+            border-color: var(--gold-dark);
+            color: #FFFFFF;
+            transform: translateY(-1px);
+        }
+
+        /* ================= PRICING CARDS ================= */
         .pricing-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 30px;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 24px;
         }
+
         .pricing-card {
-            background: rgba(255, 255, 255, 0.95);
-            border-radius: 25px;
-            overflow: hidden;
-            box-shadow: 0 15px 35px rgba(223, 136, 75, 0.12);
-            border: 3px solid #fff;
+            background: var(--bg-surface);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-hairline);
+            box-shadow: var(--shadow-card);
             display: flex;
             flex-direction: column;
-            backdrop-filter: blur(10px);
-        }
-        .card-header {
-            /* Dải màu cam sữa nền nã, cực êm mắt */
-            background: linear-gradient(135deg, #df884b 0%, #edb186 100%);
-            text-align: center;
-            padding: 30px 20px;
-        }
-        .card-header h2 { 
-            margin: 0; 
-            font-size: 2em; 
-            font-weight: 900; 
-            color: var(--white);
-            text-transform: uppercase; 
-            letter-spacing: 1px;
-            text-shadow: 1px 1px 3px rgba(0,0,0,0.05);
-        }
-        .card-price { 
-            display: inline-block;
-            background: var(--white);
-            color: var(--highlight);
-            font-size: 2em; 
-            font-weight: 900; 
-            padding: 8px 30px; 
-            border-radius: 30px;
-            margin-top: 15px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-        }
-        .card-body { padding: 25px; flex-grow: 1; }
-        .card-body ul { list-style: none; padding: 0; margin: 0; }
-        .card-body ul li {
-            padding: 12px 0; 
-            border-bottom: 1px dashed var(--soft-color);
-            font-size: 1.1em; 
-            font-weight: 600; 
+            overflow: hidden;
             position: relative;
-            padding-left: 32px; 
-            color: var(--text-color);
-        }
-        .card-body ul li:last-child { border-bottom: none; }
-        .card-body ul li:before {
-            content: '✿'; 
-            color: var(--primary-color); 
-            position: absolute; 
-            left: 0; 
-            font-size: 1.2em;
-        }
-        .focus-text { 
-            color: var(--highlight); 
-            font-weight: 800; 
-            font-size: 1.15em; 
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
         }
 
-        /* STYLE PHẦN GHI CHÚ */
+        .pricing-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--gold-light), var(--gold), var(--gold-light));
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--border-strong);
+        }
+
+        .card-header {
+            padding: 28px 26px 22px;
+            border-bottom: 1px solid var(--border-hairline);
+            background: linear-gradient(180deg, #FDFBF8 0%, #FFFFFF 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 8px;
+        }
+
+        .card-header h2 {
+            font-family: var(--font-serif);
+            margin: 0;
+            font-size: 1.55rem;
+            font-weight: 600;
+            color: var(--ink-primary);
+            letter-spacing: 0.02em;
+            line-height: 1.25;
+        }
+
+        .card-price {
+            font-family: var(--font-sans);
+            font-size: 1.7rem;
+            font-weight: 700;
+            color: var(--gold-dark);
+            font-variant-numeric: tabular-nums;
+            letter-spacing: -0.01em;
+            line-height: 1.2;
+        }
+
+        .card-body {
+            padding: 22px 26px;
+            flex-grow: 1;
+        }
+
+        .card-body ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .card-body ul li {
+            padding: 10px 0;
+            border-bottom: 1px solid #F3EDE6;
+            font-size: 0.94rem;
+            font-weight: 400;
+            position: relative;
+            padding-left: 26px;
+            color: var(--ink-secondary);
+            line-height: 1.55;
+        }
+
+        .card-body ul li:last-child {
+            border-bottom: none;
+            padding-bottom: 2px;
+        }
+
+        .card-body ul li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 14px;
+            width: 15px;
+            height: 15px;
+            background-color: var(--gold);
+            -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E") no-repeat center / contain;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E") no-repeat center / contain;
+        }
+
+        .focus-text {
+            color: var(--ink-primary);
+            font-weight: 600;
+        }
+
+        /* ================= CARD FOOTER (NOTES & CTA) ================= */
         .card-footer {
-            background: rgba(251, 233, 218, 0.5); /* Nền kem cam nhẹ nhàng */
-            padding: 20px 25px;
-            border-top: 1px solid var(--soft-color);
-        }
-        .note-item {
-            display: flex; 
-            align-items: flex-start; 
-            margin-bottom: 10px;
-            font-size: 1.05em; 
-            color: var(--text-color); 
-            font-weight: 600; 
-            line-height: 1.4;
-        }
-        .note-item:last-child { margin-bottom: 0; }
-        .note-icon { 
-            color: var(--highlight); 
-            margin-right: 8px; 
-            font-size: 1.2em; 
-            flex-shrink: 0; 
+            background: var(--bg-accent-tint);
+            padding: 18px 26px 22px;
+            border-top: 1px solid var(--border-hairline);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
         }
 
-        /* RESPONSIVE CHO ĐIỆN THOẠI */
-        @media (max-width: 600px) {
-            .header h1 { font-size: 2.5em; }
-            .category-title { font-size: 1.7em; }
-            .back-btn { padding: 10px 15px; font-size: 0.9em; }
-            .card-header h2 { font-size: 1.7em; }
-            .card-price { font-size: 1.7em; padding: 6px 20px;}
-            .ref-links a { font-size: 1em; padding: 12px 18px; width: 100%; justify-content: center; }
-            .btn-link { font-size: 0.9em; padding: 10px 16px; }
-            .menu-btn { font-size: 1.3em; padding: 18px; }
+        .note-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 9px;
+            font-size: 0.855rem;
+            color: var(--ink-secondary);
+            font-weight: 400;
+            line-height: 1.5;
+        }
+
+        .note-dot {
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: var(--gold);
+            margin-top: 8px;
+            flex-shrink: 0;
+        }
+
+        .card-cta {
+            margin-top: 10px;
+            padding-top: 12px;
+            border-top: 1px dashed var(--border-strong);
+        }
+
+        .btn-book {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            width: 100%;
+            padding: 10px 16px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--ink-primary);
+            background: var(--bg-surface);
+            border: 1px solid var(--border-strong);
+            transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .btn-book svg {
+            width: 14px;
+            height: 14px;
+        }
+
+        .btn-book:hover {
+            background: var(--ink-primary);
+            border-color: var(--ink-primary);
+            color: #FAF7F2;
+        }
+
+        /* ================= PREMIUM / LUXURY TIER CARDS ================= */
+        .pricing-card.is-luxury {
+            background: var(--luxury-bg);
+            border-color: var(--luxury-border);
+            color: #F4EFE8;
+        }
+
+        .pricing-card.is-luxury::before {
+            background: linear-gradient(90deg, #8C5E35, #E7C9A1, #8C5E35);
+            height: 4px;
+        }
+
+        .pricing-card.is-luxury .card-header {
+            background: linear-gradient(180deg, #25201D 0%, #1B1816 100%);
+            border-bottom-color: var(--luxury-border);
+        }
+
+        .pricing-card.is-luxury .card-header h2 {
+            color: #FAF7F2;
+        }
+
+        .pricing-card.is-luxury .card-price {
+            color: var(--luxury-gold);
+        }
+
+        .pricing-card.is-luxury .card-body ul li {
+            color: #D6CEC6;
+            border-bottom-color: rgba(255, 255, 255, 0.08);
+        }
+
+        .pricing-card.is-luxury .card-body ul li::before {
+            background-color: var(--luxury-gold);
+        }
+
+        .pricing-card.is-luxury .focus-text {
+            color: #FFFFFF;
+        }
+
+        .pricing-card.is-luxury .card-footer {
+            background: var(--luxury-surface);
+            border-top-color: var(--luxury-border);
+        }
+
+        .pricing-card.is-luxury .note-item {
+            color: #C7BEB5;
+        }
+
+        .pricing-card.is-luxury .note-dot {
+            background: var(--luxury-gold);
+        }
+
+        .pricing-card.is-luxury .card-cta {
+            border-top-color: rgba(217, 182, 140, 0.22);
+        }
+
+        .pricing-card.is-luxury .btn-book {
+            background: var(--luxury-gold);
+            border-color: var(--luxury-gold);
+            color: #1B1816;
+        }
+
+        .pricing-card.is-luxury .btn-book:hover {
+            background: #E7C9A1;
+            border-color: #E7C9A1;
+        }
+
+        .tier-badge {
+            display: inline-block;
+            font-size: 0.68rem;
+            font-weight: 600;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: rgba(217, 182, 140, 0.16);
+            color: var(--luxury-gold);
+            border: 1px solid rgba(217, 182, 140, 0.35);
+            margin-bottom: 2px;
+        }
+
+        /* ================= FOOTER ================= */
+        .studio-footer {
+            text-align: center;
+            margin-top: 56px;
+            padding-top: 24px;
+            border-top: 1px solid var(--border-hairline);
+            font-size: 0.82rem;
+            color: var(--ink-muted);
+        }
+
+        /* ================= RESPONSIVE ================= */
+        @media (max-width: 760px) {
+            .home-menu,
+            .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+            .menu-btn:last-child:nth-child(odd) {
+                max-width: 100%;
+                justify-self: stretch;
+            }
+            .ref-container {
+                flex-direction: column;
+                align-items: stretch;
+                text-align: center;
+            }
+            .ref-label {
+                justify-content: center;
+            }
+            .ref-links {
+                justify-content: center;
+            }
+            .ref-links a {
+                flex: 1 1 auto;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .app-container {
+                padding: 0 14px 56px;
+            }
+            .header {
+                padding: 34px 8px 24px;
+            }
+            .btn-link {
+                font-size: 0.82rem;
+                padding: 9px 14px;
+            }
+            .menu-btn {
+                padding: 18px 18px;
+            }
+            .menu-title {
+                font-size: 1.1rem;
+            }
+            .card-header,
+            .card-body,
+            .card-footer {
+                padding-left: 20px;
+                padding-right: 20px;
+            }
+            .card-price {
+                font-size: 1.55rem;
+            }
+            .sticky-nav {
+                border-radius: 16px;
+                padding: 7px 8px;
+            }
+            .back-btn {
+                padding: 7px 11px;
+                font-size: 0.8rem;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
         }
     </style>
 </head>
 <body>
-    <div class="clouds-bg"></div>
-
     <div class="app-container">
         <!-- HEADER -->
         <header class="header">
+            <div class="studio-eyebrow">Bảng Giá Dịch Vụ</div>
             <h1>XUÂN CƯƠNG STUDIO</h1>
+            <p class="studio-subtitle">Lưu giữ thời gian</p>
             <div class="contact-links">
-                <a href="https://zalo.me/0964979815" target="_blank" class="btn-link btn-zalo">☎ Zalo: 0964 979 815</a>
-                <a href="https://www.facebook.com/xuancuongstudio" target="_blank" class="btn-link btn-fanpage">⭐ Fanpage Studio</a>
-                <a href="https://www.facebook.com/cuong.haru.08" target="_blank" class="btn-link btn-fb">👤 FB Cương Xuân Đào</a>
+                <a href="https://zalo.me/0964979815" target="_blank" rel="noopener noreferrer" class="btn-link btn-zalo">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                    <span>Zalo: 0964 979 815</span>
+                </a>
+                <a href="https://www.facebook.com/xuancuongstudio" target="_blank" rel="noopener noreferrer" class="btn-link btn-fanpage">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    <span>Fanpage Studio</span>
+                </a>
+                <a href="https://www.facebook.com/cuong.haru.08" target="_blank" rel="noopener noreferrer" class="btn-link btn-fb">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                    <span>FB Cương Xuân Đào</span>
+                </a>
             </div>
+            <div class="header-divider" aria-hidden="true"></div>
         </header>
 
         <main>
             <!-- MÀN HÌNH CHÍNH (MENU) -->
-            <div id="view-home" class="home-menu">
-                <button class="menu-btn" onclick="showCategory('view-baby')">👼 Các gói chụp Em bé <span>➜</span></button>
-                <button class="menu-btn" onclick="showCategory('view-giadinh')">🏡 Các gói chụp Gia đình <span>➜</span></button>
-                <button class="menu-btn" onclick="showCategory('view-mebau')">🤰 Các gói chụp Mẹ Bầu <span>➜</span></button>
-                <button class="menu-btn" onclick="showCategory('view-canhan')">👩 Các gói chụp Cá nhân <span>➜</span></button>
-                <button class="menu-btn" onclick="showCategory('view-couple')">💑 Các gói chụp Couple <span>➜</span></button>
-            </div>
+            <section id="view-home" class="home-section" aria-label="Danh mục gói chụp">
+                <p class="home-intro">Chọn danh mục dịch vụ</p>
+                <div class="home-menu">
+                    <button type="button" class="menu-btn" data-category="view-baby">
+                        <span class="menu-btn-left">
+                            <span class="menu-icon-wrap" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 10h.01"/><path d="M15 10h.01"/><path d="M9.5 15a3.5 3.5 0 0 0 5 0"/><path d="M12 3c1.2 1.2 1.2 2.8 0 4"/></svg>
+                            </span>
+                            <span class="menu-text">
+                                <span class="menu-title">Các gói chụp Em bé</span>
+                                <span class="menu-meta">4 gói dịch vụ · Từ 650.000 đ</span>
+                            </span>
+                        </span>
+                        <span class="menu-arrow" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                        </span>
+                    </button>
+
+                    <button type="button" class="menu-btn" data-category="view-giadinh">
+                        <span class="menu-btn-left">
+                            <span class="menu-icon-wrap" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                            </span>
+                            <span class="menu-text">
+                                <span class="menu-title">Các gói chụp Gia đình</span>
+                                <span class="menu-meta">8 gói dịch vụ · Từ 1.600.000 đ</span>
+                            </span>
+                        </span>
+                        <span class="menu-arrow" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                        </span>
+                    </button>
+
+                    <button type="button" class="menu-btn" data-category="view-mebau">
+                        <span class="menu-btn-left">
+                            <span class="menu-icon-wrap" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+                            </span>
+                            <span class="menu-text">
+                                <span class="menu-title">Các gói chụp Mẹ Bầu</span>
+                                <span class="menu-meta">2 gói dịch vụ · Từ 1.200.000 đ</span>
+                            </span>
+                        </span>
+                        <span class="menu-arrow" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                        </span>
+                    </button>
+
+                    <button type="button" class="menu-btn" data-category="view-canhan">
+                        <span class="menu-btn-left">
+                            <span class="menu-icon-wrap" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                            </span>
+                            <span class="menu-text">
+                                <span class="menu-title">Các gói chụp Cá nhân</span>
+                                <span class="menu-meta">2 gói dịch vụ · Từ 1.200.000 đ</span>
+                            </span>
+                        </span>
+                        <span class="menu-arrow" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                        </span>
+                    </button>
+
+                    <button type="button" class="menu-btn" data-category="view-couple">
+                        <span class="menu-btn-left">
+                            <span class="menu-icon-wrap" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                            </span>
+                            <span class="menu-text">
+                                <span class="menu-title">Các gói chụp Couple</span>
+                                <span class="menu-meta">2 gói dịch vụ · Từ 1.500.000 đ</span>
+                            </span>
+                        </span>
+                        <span class="menu-arrow" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                        </span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- THANH ĐIỀU HƯỚNG NHANH KHI XEM CHI TIẾT -->
+            <nav id="sticky-nav" class="sticky-nav" style="display: none;" aria-label="Chuyển nhanh danh mục">
+                <button type="button" class="back-btn" id="btn-back-home">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+                    <span>Quay lại</span>
+                </button>
+                <div class="quick-tabs" role="tablist">
+                    <button type="button" class="quick-tab" data-category="view-baby" role="tab">Em Bé</button>
+                    <button type="button" class="quick-tab" data-category="view-giadinh" role="tab">Gia Đình</button>
+                    <button type="button" class="quick-tab" data-category="view-mebau" role="tab">Mẹ Bầu</button>
+                    <button type="button" class="quick-tab" data-category="view-canhan" role="tab">Cá Nhân</button>
+                    <button type="button" class="quick-tab" data-category="view-couple" role="tab">Couple</button>
+                </div>
+            </nav>
 
             <!-- VIEW: EM BÉ -->
-            <div id="view-baby" class="category-view">
-                <div class="top-bar">
-                    <button class="back-btn" onclick="showHome()">⬅ Quay lại</button>
+            <section id="view-baby" class="category-view" aria-label="Chụp Em Bé">
+                <div class="category-header">
                     <h2 class="category-title">Chụp Em Bé</h2>
                 </div>
                 <div class="ref-container">
-                    <p>👇 Bấm vào link dưới đây để xem ảnh mẫu 👇</p>
+                    <p class="ref-label">
+                        <span class="ref-label-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+                        </span>
+                        <span>Bấm vào link dưới đây để xem ảnh mẫu</span>
+                    </p>
                     <div class="ref-links">
-                        <a href="https://photos.app.goo.gl/HJZpHMCsoDA2Yn1u8" target="_blank">📸 Mẫu Bé Gái</a>
-                        <a href="https://photos.app.goo.gl/KqXCh1GASNKif8kx5" target="_blank">📸 Mẫu Bé Trai</a>
+                        <a href="https://photos.app.goo.gl/HJZpHMCsoDA2Yn1u8" target="_blank" rel="noopener noreferrer">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+                            <span>Mẫu Bé Gái</span>
+                        </a>
+                        <a href="https://photos.app.goo.gl/KqXCh1GASNKif8kx5" target="_blank" rel="noopener noreferrer">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+                            <span>Mẫu Bé Trai</span>
+                        </a>
                     </div>
                 </div>
                 <div class="pricing-grid">
-                    <div class="pricing-card">
-                        <div class="card-header"><h2>Baby 1</h2><div class="card-price">650.000 đ</div></div>
+                    <article class="pricing-card">
+                        <div class="card-header">
+                            <h2>Baby 1</h2>
+                            <div class="card-price">650.000 đ</div>
+                        </div>
                         <div class="card-body">
                             <ul>
                                 <li><span class="focus-text">1 Bối cảnh kèm 1 Bộ trang phục</span></li>
@@ -357,12 +1009,22 @@
                             </ul>
                         </div>
                         <div class="card-footer">
-                            <div class="note-item"><span class="note-icon">📌</span> Áp dụng cho 1 bé.</div>
-                            <div class="note-item"><span class="note-icon">📌</span> Makeup chuyên nghiệp cho bé: +200k.</div>
+                            <div class="note-item"><span class="note-dot"></span><span>Áp dụng cho 1 bé.</span></div>
+                            <div class="note-item"><span class="note-dot"></span><span>Makeup chuyên nghiệp cho bé: +200k.</span></div>
+                            <div class="card-cta">
+                                <a href="https://zalo.me/0964979815" target="_blank" rel="noopener noreferrer" class="btn-book">
+                                    <span>Tư vấn &amp; đặt lịch qua Zalo</span>
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                                </a>
+                            </div>
                         </div>
-                    </div>
-                    <div class="pricing-card">
-                        <div class="card-header"><h2>Baby 2</h2><div class="card-price">1.200.000 đ</div></div>
+                    </article>
+
+                    <article class="pricing-card">
+                        <div class="card-header">
+                            <h2>Baby 2</h2>
+                            <div class="card-price">1.200.000 đ</div>
+                        </div>
                         <div class="card-body">
                             <ul>
                                 <li><span class="focus-text">2 Bối cảnh kèm 2 Bộ trang phục</span></li>
@@ -373,13 +1035,23 @@
                             </ul>
                         </div>
                         <div class="card-footer">
-                            <div class="note-item"><span class="note-icon">📌</span> Anh chị em chụp cùng: phụ thu 200k/bạn.</div>
-                            <div class="note-item"><span class="note-icon">📌</span> Bố mẹ chụp cùng: phụ thu 300k.</div>
-                            <div class="note-item"><span class="note-icon">📌</span> Makeup Mẹ phụ thu 250k.</div>
+                            <div class="note-item"><span class="note-dot"></span><span>Anh chị em chụp cùng: phụ thu 200k/bạn.</span></div>
+                            <div class="note-item"><span class="note-dot"></span><span>Bố mẹ chụp cùng: phụ thu 300k.</span></div>
+                            <div class="note-item"><span class="note-dot"></span><span>Makeup Mẹ phụ thu 250k.</span></div>
+                            <div class="card-cta">
+                                <a href="https://zalo.me/0964979815" target="_blank" rel="noopener noreferrer" class="btn-book">
+                                    <span>Tư vấn &amp; đặt lịch qua Zalo</span>
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                                </a>
+                            </div>
                         </div>
-                    </div>
-                    <div class="pricing-card">
-                        <div class="card-header"><h2>Baby 3</h2><div class="card-price">1.600.000 đ</div></div>
+                    </article>
+
+                    <article class="pricing-card">
+                        <div class="card-header">
+                            <h2>Baby 3</h2>
+                            <div class="card-price">1.600.000 đ</div>
+                        </div>
                         <div class="card-body">
                             <ul>
                                 <li><span class="focus-text">3 Bối cảnh kèm 3 Bộ trang phục</span></li>
@@ -390,13 +1062,23 @@
                             </ul>
                         </div>
                         <div class="card-footer">
-                            <div class="note-item"><span class="note-icon">📌</span> Anh chị em chụp cùng: phụ thu 200k/bạn.</div>
-                            <div class="note-item"><span class="note-icon">📌</span> Bố mẹ chụp cùng: phụ thu 300k.</div>
-                            <div class="note-item"><span class="note-icon">📌</span> Makeup Mẹ phụ thu 250k.</div>
+                            <div class="note-item"><span class="note-dot"></span><span>Anh chị em chụp cùng: phụ thu 200k/bạn.</span></div>
+                            <div class="note-item"><span class="note-dot"></span><span>Bố mẹ chụp cùng: phụ thu 300k.</span></div>
+                            <div class="note-item"><span class="note-dot"></span><span>Makeup Mẹ phụ thu 250k.</span></div>
+                            <div class="card-cta">
+                                <a href="https://zalo.me/0964979815" target="_blank" rel="noopener noreferrer" class="btn-book">
+                                    <span>Tư vấn &amp; đặt lịch qua Zalo</span>
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                                </a>
+                            </div>
                         </div>
-                    </div>
-                    <div class="pricing-card">
-                        <div class="card-header"><h2>Baby 4</h2><div class="card-price">2.500.000 đ</div></div>
+                    </article>
+
+                    <article class="pricing-card">
+                        <div class="card-header">
+                            <h2>Baby 4</h2>
+                            <div class="card-price">2.500.000 đ</div>
+                        </div>
                         <div class="card-body">
                             <ul>
                                 <li><span class="focus-text">4 Bối cảnh kèm 4 Bộ trang phục</span></li>
@@ -407,48 +1089,74 @@
                             </ul>
                         </div>
                         <div class="card-footer">
-                            <div class="note-item"><span class="note-icon">📌</span> Anh chị em chụp cùng: phụ thu 200k/bạn.</div>
-                            <div class="note-item"><span class="note-icon">📌</span> Bố mẹ chụp cùng: phụ thu 300k.</div>
-                            <div class="note-item"><span class="note-icon">📌</span> Makeup Mẹ phụ thu 250k.</div>
+                            <div class="note-item"><span class="note-dot"></span><span>Anh chị em chụp cùng: phụ thu 200k/bạn.</span></div>
+                            <div class="note-item"><span class="note-dot"></span><span>Bố mẹ chụp cùng: phụ thu 300k.</span></div>
+                            <div class="note-item"><span class="note-dot"></span><span>Makeup Mẹ phụ thu 250k.</span></div>
+                            <div class="card-cta">
+                                <a href="https://zalo.me/0964979815" target="_blank" rel="noopener noreferrer" class="btn-book">
+                                    <span>Tư vấn &amp; đặt lịch qua Zalo</span>
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                                </a>
+                            </div>
                         </div>
-                    </div>
+                    </article>
                 </div>
-            </div>
+            </section>
 
             <!-- VIEW: GIA ĐÌNH -->
-            <div id="view-giadinh" class="category-view">
-                <div class="top-bar">
-                    <button class="back-btn" onclick="showHome()">⬅ Quay lại</button>
+            <section id="view-giadinh" class="category-view" aria-label="Chụp Gia Đình">
+                <div class="category-header">
                     <h2 class="category-title">Chụp Gia Đình</h2>
                 </div>
                 <div class="ref-container">
-                    <p>👇 Bấm vào link dưới đây để xem ảnh mẫu 👇</p>
+                    <p class="ref-label">
+                        <span class="ref-label-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+                        </span>
+                        <span>Bấm vào link dưới đây để xem ảnh mẫu</span>
+                    </p>
                     <div class="ref-links">
-                        <a href="https://photos.app.goo.gl/6roRot8GET8GkKim6" target="_blank">🏡 Xem Mẫu Gia Đình</a>
+                        <a href="https://photos.app.goo.gl/6roRot8GET8GkKim6" target="_blank" rel="noopener noreferrer">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+                            <span>Xem Mẫu Gia Đình</span>
+                        </a>
                     </div>
                 </div>
                 <div class="pricing-grid">
-                    <div class="pricing-card">
-                        <div class="card-header"><h2>Gia Đình 1</h2><div class="card-price">1.600.000 đ</div></div>
+                    <article class="pricing-card">
+                        <div class="card-header">
+                            <h2>Gia Đình 1</h2>
+                            <div class="card-price">1.600.000 đ</div>
+                        </div>
                         <div class="card-body">
                             <ul>
-                                <li>Chụp 1 bối cảnh bé & 1 bối cảnh gia đình</li>
+                                <li>Chụp 1 bối cảnh bé &amp; 1 bối cảnh gia đình</li>
                                 <li><span class="focus-text">Tặng 1 Ảnh 50x75 gỗ cao cấp bọc viền</span></li>
                                 <li>Tặng 10 file ảnh chỉnh sửa</li>
                                 <li>Gửi lại toàn bộ file gốc</li>
                             </ul>
                         </div>
                         <div class="card-footer">
-                            <div class="note-item"><span class="note-icon">📌</span> Áp dụng cho gia đình tối đa 3 thành viên.</div>
-                            <div class="note-item"><span class="note-icon">📌</span> Hỗ trợ trang phục cho cả gia đình.</div>
-                            <div class="note-item"><span class="note-icon">📌</span> Miễn phí trang điểm cho Mẹ.</div>
+                            <div class="note-item"><span class="note-dot"></span><span>Áp dụng cho gia đình tối đa 3 thành viên.</span></div>
+                            <div class="note-item"><span class="note-dot"></span><span>Hỗ trợ trang phục cho cả gia đình.</span></div>
+                            <div class="note-item"><span class="note-dot"></span><span>Miễn phí trang điểm cho Mẹ.</span></div>
+                            <div class="card-cta">
+                                <a href="https://zalo.me/0964979815" target="_blank" rel="noopener noreferrer" class="btn-book">
+                                    <span>Tư vấn &amp; đặt lịch qua Zalo</span>
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                                </a>
+                            </div>
                         </div>
-                    </div>
-                    <div class="pricing-card">
-                        <div class="card-header"><h2>Gia Đình 2</h2><div class="card-price">2.400.000 đ</div></div>
+                    </article>
+
+                    <article class="pricing-card">
+                        <div class="card-header">
+                            <h2>Gia Đình 2</h2>
+                            <div class="card-price">2.400.000 đ</div>
+                        </div>
                         <div class="card-body">
                             <ul>
-                                <li>Chụp 1 bối cảnh bé & 1 bối cảnh gia đình</li>
+                                <li>Chụp 1 bối cảnh bé &amp; 1 bối cảnh gia đình</li>
                                 <li><span class="focus-text">Tặng 1 Ảnh phóng 60x90 gỗ cao cấp</span></li>
                                 <li><span class="focus-text">Tặng 1 Ảnh để bàn 20x30 gỗ</span></li>
                                 <li>Tặng 15 file ảnh chỉnh sửa</li>
@@ -456,13 +1164,23 @@
                             </ul>
                         </div>
                         <div class="card-footer">
-                            <div class="note-item"><span class="note-icon">📌</span> Áp dụng cho gia đình 3-5 thành viên.</div>
-                            <div class="note-item"><span class="note-icon">📌</span> Hỗ trợ trang phục cho cả gia đình.</div>
-                            <div class="note-item"><span class="note-icon">📌</span> Miễn phí trang điểm cho Mẹ (Makeup thêm: +200k/người).</div>
+                            <div class="note-item"><span class="note-dot"></span><span>Áp dụng cho gia đình 3-5 thành viên.</span></div>
+                            <div class="note-item"><span class="note-dot"></span><span>Hỗ trợ trang phục cho cả gia đình.</span></div>
+                            <div class="note-item"><span class="note-dot"></span><span>Miễn phí trang điểm cho Mẹ (Makeup thêm: +250k/người).</span></div>
+                            <div class="card-cta">
+                                <a href="https://zalo.me/0964979815" target="_blank" rel="noopener noreferrer" class="btn-book">
+                                    <span>Tư vấn &amp; đặt lịch qua Zalo</span>
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                                </a>
+                            </div>
                         </div>
-                    </div>
-                    <div class="pricing-card">
-                        <div class="card-header"><h2>Gia Đình 3</h2><div class="card-price">3.500.000 đ</div></div>
+                    </article>
+
+                    <article class="pricing-card">
+                        <div class="card-header">
+                            <h2>Gia Đình 3</h2>
+                            <div class="card-price">3.500.000 đ</div>
+                        </div>
                         <div class="card-body">
                             <ul>
                                 <li>Chụp 2 bối cảnh tùy chọn</li>
@@ -473,13 +1191,23 @@
                             </ul>
                         </div>
                         <div class="card-footer">
-                            <div class="note-item"><span class="note-icon">📌</span> Áp dụng cho gia đình tối đa 6 thành viên.</div>
-                            <div class="note-item"><span class="note-icon">📌</span> Hỗ trợ trang phục cho cả gia đình.</div>
-                            <div class="note-item"><span class="note-icon">📌</span> Miễn phí trang điểm cho 2 người.</div>
+                            <div class="note-item"><span class="note-dot"></span><span>Áp dụng cho gia đình tối đa 6 thành viên.</span></div>
+                            <div class="note-item"><span class="note-dot"></span><span>Hỗ trợ trang phục cho cả gia đình.</span></div>
+                            <div class="note-item"><span class="note-dot"></span><span>Miễn phí trang điểm cho 2 người.</span></div>
+                            <div class="card-cta">
+                                <a href="https://zalo.me/0964979815" target="_blank" rel="noopener noreferrer" class="btn-book">
+                                    <span>Tư vấn &amp; đặt lịch qua Zalo</span>
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                                </a>
+                            </div>
                         </div>
-                    </div>
-                    <div class="pricing-card">
-                        <div class="card-header"><h2>Gia Đình 4</h2><div class="card-price">5.000.000 đ</div></div>
+                    </article>
+
+                    <article class="pricing-card">
+                        <div class="card-header">
+                            <h2>Gia Đình 4</h2>
+                            <div class="card-price">5.000.000 đ</div>
+                        </div>
                         <div class="card-body">
                             <ul>
                                 <li>Chụp 2 bối cảnh tùy chọn</li>
@@ -490,13 +1218,23 @@
                             </ul>
                         </div>
                         <div class="card-footer">
-                            <div class="note-item"><span class="note-icon">📌</span> Áp dụng cho gia đình tối đa 8 thành viên.</div>
-                            <div class="note-item"><span class="note-icon">📌</span> Hỗ trợ trang phục cho cả gia đình.</div>
-                            <div class="note-item"><span class="note-icon">📌</span> Miễn phí trang điểm cho 3 người (Makeup thêm: +200k/người).</div>
+                            <div class="note-item"><span class="note-dot"></span><span>Áp dụng cho gia đình tối đa 8 thành viên.</span></div>
+                            <div class="note-item"><span class="note-dot"></span><span>Hỗ trợ trang phục cho cả gia đình.</span></div>
+                            <div class="note-item"><span class="note-dot"></span><span>Miễn phí trang điểm cho 3 người (Makeup thêm: +250k/người).</span></div>
+                            <div class="card-cta">
+                                <a href="https://zalo.me/0964979815" target="_blank" rel="noopener noreferrer" class="btn-book">
+                                    <span>Tư vấn &amp; đặt lịch qua Zalo</span>
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                                </a>
+                            </div>
                         </div>
-                    </div>
-                    <div class="pricing-card">
-                        <div class="card-header"><h2>Gia Đình 5</h2><div class="card-price">7.000.000 đ</div></div>
+                    </article>
+
+                    <article class="pricing-card">
+                        <div class="card-header">
+                            <h2>Gia Đình 5</h2>
+                            <div class="card-price">7.000.000 đ</div>
+                        </div>
                         <div class="card-body">
                             <ul>
                                 <li>Chụp 2 bối cảnh tùy chọn</li>
@@ -507,13 +1245,23 @@
                             </ul>
                         </div>
                         <div class="card-footer">
-                            <div class="note-item"><span class="note-icon">📌</span> Áp dụng cho gia đình tối đa 10 thành viên.</div>
-                            <div class="note-item"><span class="note-icon">📌</span> Hỗ trợ trang phục cho cả gia đình.</div>
-                            <div class="note-item"><span class="note-icon">📌</span> Miễn phí trang điểm cho 3 người.</div>
+                            <div class="note-item"><span class="note-dot"></span><span>Áp dụng cho gia đình tối đa 10 thành viên.</span></div>
+                            <div class="note-item"><span class="note-dot"></span><span>Hỗ trợ trang phục cho cả gia đình.</span></div>
+                            <div class="note-item"><span class="note-dot"></span><span>Miễn phí trang điểm cho 3 người.</span></div>
+                            <div class="card-cta">
+                                <a href="https://zalo.me/0964979815" target="_blank" rel="noopener noreferrer" class="btn-book">
+                                    <span>Tư vấn &amp; đặt lịch qua Zalo</span>
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                                </a>
+                            </div>
                         </div>
-                    </div>
-                    <div class="pricing-card">
-                        <div class="card-header"><h2>Gia Đình 6</h2><div class="card-price">9.800.000 đ</div></div>
+                    </article>
+
+                    <article class="pricing-card">
+                        <div class="card-header">
+                            <h2>Gia Đình 6</h2>
+                            <div class="card-price">9.800.000 đ</div>
+                        </div>
                         <div class="card-body">
                             <ul>
                                 <li>Chụp 2 bối cảnh tùy chọn</li>
@@ -524,13 +1272,24 @@
                             </ul>
                         </div>
                         <div class="card-footer">
-                            <div class="note-item"><span class="note-icon">📌</span> Hỗ trợ trang phục cho cả gia đình.</div>
-                            <div class="note-item"><span class="note-icon">📌</span> Miễn phí trang điểm cho 4 người.</div>
-                            <div class="note-item"><span class="note-icon">📌</span> Makeup thêm người phụ phí 200k/người.</div>
+                            <div class="note-item"><span class="note-dot"></span><span>Hỗ trợ trang phục cho cả gia đình.</span></div>
+                            <div class="note-item"><span class="note-dot"></span><span>Miễn phí trang điểm cho 4 người.</span></div>
+                            <div class="note-item"><span class="note-dot"></span><span>Makeup thêm người phụ phí 250k/người.</span></div>
+                            <div class="card-cta">
+                                <a href="https://zalo.me/0964979815" target="_blank" rel="noopener noreferrer" class="btn-book">
+                                    <span>Tư vấn &amp; đặt lịch qua Zalo</span>
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                                </a>
+                            </div>
                         </div>
-                    </div>
-                    <div class="pricing-card">
-                        <div class="card-header"><h2>Gia Đình VIP</h2><div class="card-price">14.600.000 đ</div></div>
+                    </article>
+
+                    <article class="pricing-card is-luxury">
+                        <div class="card-header">
+                            <span class="tier-badge">Cao Cấp</span>
+                            <h2>Gia Đình VIP</h2>
+                            <div class="card-price">14.600.000 đ</div>
+                        </div>
                         <div class="card-body">
                             <ul>
                                 <li>Chụp 2 bối cảnh tùy chọn</li>
@@ -541,13 +1300,24 @@
                             </ul>
                         </div>
                         <div class="card-footer">
-                            <div class="note-item"><span class="note-icon">📌</span> Hỗ trợ trang phục cho cả gia đình.</div>
-                            <div class="note-item"><span class="note-icon">📌</span> Miễn phí trang điểm 3-5 người.</div>
-                            <div class="note-item"><span class="note-icon">📌</span> Tặng 1 bối cảnh riêng cho bé (nếu có).</div>
+                            <div class="note-item"><span class="note-dot"></span><span>Hỗ trợ trang phục cho cả gia đình.</span></div>
+                            <div class="note-item"><span class="note-dot"></span><span>Miễn phí trang điểm 3-5 người.</span></div>
+                            <div class="note-item"><span class="note-dot"></span><span>Tặng 1 bối cảnh riêng cho bé (nếu có).</span></div>
+                            <div class="card-cta">
+                                <a href="https://zalo.me/0964979815" target="_blank" rel="noopener noreferrer" class="btn-book">
+                                    <span>Tư vấn &amp; đặt lịch qua Zalo</span>
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                                </a>
+                            </div>
                         </div>
-                    </div>
-                    <div class="pricing-card">
-                        <div class="card-header"><h2>Gia Đình LUXURY</h2><div class="card-price">18.600.000 đ</div></div>
+                    </article>
+
+                    <article class="pricing-card is-luxury">
+                        <div class="card-header">
+                            <span class="tier-badge">Đặc Quyền</span>
+                            <h2>Gia Đình LUXURY</h2>
+                            <div class="card-price">18.600.000 đ</div>
+                        </div>
                         <div class="card-body">
                             <ul>
                                 <li>Chụp 2 bối cảnh tùy chọn</li>
@@ -558,204 +1328,375 @@
                             </ul>
                         </div>
                         <div class="card-footer">
-                            <div class="note-item"><span class="note-icon">📌</span> Hỗ trợ trang phục cho cả gia đình.</div>
-                            <div class="note-item"><span class="note-icon">📌</span> Miễn phí trang điểm cho 5 người.</div>
-                            <div class="note-item"><span class="note-icon">📌</span> Tặng 1 bối cảnh riêng cho bé (nếu có).</div>
+                            <div class="note-item"><span class="note-dot"></span><span>Hỗ trợ trang phục cho cả gia đình.</span></div>
+                            <div class="note-item"><span class="note-dot"></span><span>Miễn phí trang điểm cho 5 người.</span></div>
+                            <div class="note-item"><span class="note-dot"></span><span>Tặng 1 bối cảnh riêng cho bé (nếu có).</span></div>
+                            <div class="card-cta">
+                                <a href="https://zalo.me/0964979815" target="_blank" rel="noopener noreferrer" class="btn-book">
+                                    <span>Tư vấn &amp; đặt lịch qua Zalo</span>
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                                </a>
+                            </div>
                         </div>
-                    </div>
+                    </article>
                 </div>
-            </div>
+            </section>
 
             <!-- VIEW: MẸ BẦU -->
-            <div id="view-mebau" class="category-view">
-                <div class="top-bar">
-                    <button class="back-btn" onclick="showHome()">⬅ Quay lại</button>
+            <section id="view-mebau" class="category-view" aria-label="Chụp Mẹ Bầu">
+                <div class="category-header">
                     <h2 class="category-title">Chụp Mẹ Bầu</h2>
                 </div>
                 <div class="ref-container">
-                    <p>👇 Bấm vào link dưới đây để xem ảnh mẫu 👇</p>
+                    <p class="ref-label">
+                        <span class="ref-label-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+                        </span>
+                        <span>Bấm vào link dưới đây để xem ảnh mẫu</span>
+                    </p>
                     <div class="ref-links">
-                        <a href="https://photos.app.goo.gl/VZTohfsK8sZC4B5u7" target="_blank">🤰 Xem Mẫu Mẹ Bầu</a>
+                        <a href="https://photos.app.goo.gl/VZTohfsK8sZC4B5u7" target="_blank" rel="noopener noreferrer">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+                            <span>Xem Mẫu Mẹ Bầu</span>
+                        </a>
                     </div>
                 </div>
                 <div class="pricing-grid">
-                    <div class="pricing-card">
-                        <div class="card-header"><h2>Mẹ Bầu 1</h2><div class="card-price">1.200.000 đ</div></div>
+                    <article class="pricing-card">
+                        <div class="card-header">
+                            <h2>Mẹ Bầu 1</h2>
+                            <div class="card-price">1.200.000 đ</div>
+                        </div>
                         <div class="card-body">
                             <ul>
-                                <li><span class="focus-text">Chụp 1 Concept & 1 Trang phục</span></li>
+                                <li><span class="focus-text">Chụp 1 Concept &amp; 1 Trang phục</span></li>
                                 <li>Tặng 1 ảnh để bàn 20x30 gỗ cao cấp</li>
                                 <li>Tặng 10 file ảnh chỉnh sửa</li>
                                 <li>Gửi lại toàn bộ file gốc</li>
                             </ul>
                         </div>
                         <div class="card-footer">
-                            <div class="note-item"><span class="note-icon">📌</span> Miễn phí trang điểm & trang phục mẹ.</div>
-                            <div class="note-item"><span class="note-icon">📌</span> Phụ thu chụp cùng: 300k/người.</div>
+                            <div class="note-item"><span class="note-dot"></span><span>Miễn phí trang điểm &amp; trang phục mẹ.</span></div>
+                            <div class="note-item"><span class="note-dot"></span><span>Phụ thu chụp cùng: 300k/người.</span></div>
+                            <div class="card-cta">
+                                <a href="https://zalo.me/0964979815" target="_blank" rel="noopener noreferrer" class="btn-book">
+                                    <span>Tư vấn &amp; đặt lịch qua Zalo</span>
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                                </a>
+                            </div>
                         </div>
-                    </div>
-                    <div class="pricing-card">
-                        <div class="card-header"><h2>Mẹ Bầu 2</h2><div class="card-price">2.000.000 đ</div></div>
+                    </article>
+
+                    <article class="pricing-card">
+                        <div class="card-header">
+                            <h2>Mẹ Bầu 2</h2>
+                            <div class="card-price">2.000.000 đ</div>
+                        </div>
                         <div class="card-body">
                             <ul>
-                                <li><span class="focus-text">Chụp 2 Concept & 2 Trang phục</span></li>
+                                <li><span class="focus-text">Chụp 2 Concept &amp; 2 Trang phục</span></li>
                                 <li>Tặng 1 ảnh 40x60 gỗ cao cấp</li>
                                 <li>Tặng 10 file ảnh chỉnh sửa</li>
                                 <li>Gửi lại toàn bộ file gốc</li>
                             </ul>
                         </div>
                         <div class="card-footer">
-                            <div class="note-item"><span class="note-icon">📌</span> Miễn phí trang điểm & trang phục mẹ.</div>
-                            <div class="note-item"><span class="note-icon">📌</span> Phụ thu chụp cùng: 300k/người.</div>
+                            <div class="note-item"><span class="note-dot"></span><span>Miễn phí trang điểm &amp; trang phục mẹ.</span></div>
+                            <div class="note-item"><span class="note-dot"></span><span>Phụ thu chụp cùng: 300k/người.</span></div>
+                            <div class="card-cta">
+                                <a href="https://zalo.me/0964979815" target="_blank" rel="noopener noreferrer" class="btn-book">
+                                    <span>Tư vấn &amp; đặt lịch qua Zalo</span>
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                                </a>
+                            </div>
                         </div>
-                    </div>
+                    </article>
                 </div>
-            </div>
+            </section>
 
             <!-- VIEW: CÁ NHÂN -->
-            <div id="view-canhan" class="category-view">
-                <div class="top-bar">
-                    <button class="back-btn" onclick="showHome()">⬅ Quay lại</button>
+            <section id="view-canhan" class="category-view" aria-label="Chụp Cá Nhân">
+                <div class="category-header">
                     <h2 class="category-title">Chụp Cá Nhân</h2>
                 </div>
                 <div class="ref-container">
-                    <p>👇 Bấm vào link dưới đây để xem ảnh mẫu 👇</p>
+                    <p class="ref-label">
+                        <span class="ref-label-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+                        </span>
+                        <span>Bấm vào link dưới đây để xem ảnh mẫu</span>
+                    </p>
                     <div class="ref-links">
-                        <a href="https://photos.app.goo.gl/qW62P2qGFFLBaZhn9" target="_blank">🌟 Xem Concept Cá Nhân</a>
+                        <a href="https://photos.app.goo.gl/qW62P2qGFFLBaZhn9" target="_blank" rel="noopener noreferrer">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+                            <span>Xem Concept Cá Nhân</span>
+                        </a>
                     </div>
                 </div>
                 <div class="pricing-grid">
-                    <div class="pricing-card">
-                        <div class="card-header"><h2>Cá Nhân 1</h2><div class="card-price">1.200.000 đ</div></div>
+                    <article class="pricing-card">
+                        <div class="card-header">
+                            <h2>Cá Nhân 1</h2>
+                            <div class="card-price">1.200.000 đ</div>
+                        </div>
                         <div class="card-body">
                             <ul>
-                                <li><span class="focus-text">Chụp 1 Concept & 1 Trang phục</span></li>
+                                <li><span class="focus-text">Chụp 1 Concept &amp; 1 Trang phục</span></li>
                                 <li>Tặng 1 ảnh 20x30 gỗ cao cấp</li>
                                 <li>Tặng 10 file ảnh chỉnh sửa</li>
                                 <li>Gửi lại toàn bộ file gốc</li>
                             </ul>
                         </div>
                         <div class="card-footer">
-                            <div class="note-item"><span class="note-icon">📌</span> Miễn phí makeup & hỗ trợ trang phục.</div>
-                            <div class="note-item"><span class="note-icon">📌</span> Đổi layout hoặc thay trang phục: Phụ phí 200k.</div>
+                            <div class="note-item"><span class="note-dot"></span><span>Miễn phí makeup &amp; hỗ trợ trang phục.</span></div>
+                            <div class="note-item"><span class="note-dot"></span><span>Đổi layout hoặc thay trang phục: Phụ phí 200k.</span></div>
+                            <div class="card-cta">
+                                <a href="https://zalo.me/0964979815" target="_blank" rel="noopener noreferrer" class="btn-book">
+                                    <span>Tư vấn &amp; đặt lịch qua Zalo</span>
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                                </a>
+                            </div>
                         </div>
-                    </div>
-                    <div class="pricing-card">
-                        <div class="card-header"><h2>Cá Nhân 2</h2><div class="card-price">2.000.000 đ</div></div>
+                    </article>
+
+                    <article class="pricing-card">
+                        <div class="card-header">
+                            <h2>Cá Nhân 2</h2>
+                            <div class="card-price">2.000.000 đ</div>
+                        </div>
                         <div class="card-body">
                             <ul>
-                                <li><span class="focus-text">Chụp 2 Concept & 2 Trang phục</span></li>
+                                <li><span class="focus-text">Chụp 2 Concept &amp; 2 Trang phục</span></li>
                                 <li>Tặng 1 ảnh 20x30 thủy tinh cao cấp</li>
                                 <li>Tặng 15 file ảnh chỉnh sửa</li>
                                 <li>Gửi lại toàn bộ file gốc</li>
                             </ul>
                         </div>
                         <div class="card-footer">
-                            <div class="note-item"><span class="note-icon">📌</span> Miễn phí makeup & hỗ trợ trang phục.</div>
-                            <div class="note-item"><span class="note-icon">📌</span> Đổi layout hoặc thay trang phục: Phụ phí 200k.</div>
+                            <div class="note-item"><span class="note-dot"></span><span>Miễn phí makeup &amp; hỗ trợ trang phục.</span></div>
+                            <div class="note-item"><span class="note-dot"></span><span>Đổi layout hoặc thay trang phục: Phụ phí 200k.</span></div>
+                            <div class="card-cta">
+                                <a href="https://zalo.me/0964979815" target="_blank" rel="noopener noreferrer" class="btn-book">
+                                    <span>Tư vấn &amp; đặt lịch qua Zalo</span>
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                                </a>
+                            </div>
                         </div>
-                    </div>
+                    </article>
                 </div>
-            </div>
+            </section>
 
             <!-- VIEW: COUPLE -->
-            <div id="view-couple" class="category-view">
-                <div class="top-bar">
-                    <button class="back-btn" onclick="showHome()">⬅ Quay lại</button>
+            <section id="view-couple" class="category-view" aria-label="Chụp Couple">
+                <div class="category-header">
                     <h2 class="category-title">Chụp Couple</h2>
                 </div>
                 <div class="ref-container">
-                    <p>👇 Bấm vào link dưới đây để xem ảnh mẫu 👇</p>
+                    <p class="ref-label">
+                        <span class="ref-label-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+                        </span>
+                        <span>Bấm vào link dưới đây để xem ảnh mẫu</span>
+                    </p>
                     <div class="ref-links">
-                        <a href="https://photos.app.goo.gl/Xy129hR8ucXTLJkB8" target="_blank">💑 Xem Mẫu Couple</a>
+                        <a href="https://photos.app.goo.gl/Xy129hR8ucXTLJkB8" target="_blank" rel="noopener noreferrer">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+                            <span>Xem Mẫu Couple</span>
+                        </a>
                     </div>
                 </div>
                 <div class="pricing-grid">
-                    <div class="pricing-card">
-                        <div class="card-header"><h2>Couple 1</h2><div class="card-price">1.500.000 đ</div></div>
+                    <article class="pricing-card">
+                        <div class="card-header">
+                            <h2>Couple 1</h2>
+                            <div class="card-price">1.500.000 đ</div>
+                        </div>
                         <div class="card-body">
                             <ul>
-                                <li><span class="focus-text">Chụp 1 Concept & 1 Bộ trang phục</span></li>
+                                <li><span class="focus-text">Chụp 1 Concept &amp; 1 Bộ trang phục</span></li>
                                 <li>Tặng 1 ảnh 20x30 gỗ cao cấp</li>
                                 <li>Tặng 10 file ảnh chỉnh sửa</li>
                                 <li>Gửi lại toàn bộ file gốc</li>
                             </ul>
                         </div>
                         <div class="card-footer">
-                            <div class="note-item"><span class="note-icon">📌</span> Miễn phí trang điểm và trang phục.</div>
+                            <div class="note-item"><span class="note-dot"></span><span>Miễn phí trang điểm và trang phục.</span></div>
+                            <div class="card-cta">
+                                <a href="https://zalo.me/0964979815" target="_blank" rel="noopener noreferrer" class="btn-book">
+                                    <span>Tư vấn &amp; đặt lịch qua Zalo</span>
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                                </a>
+                            </div>
                         </div>
-                    </div>
-                    <div class="pricing-card">
-                        <div class="card-header"><h2>Couple 2</h2><div class="card-price">2.200.000 đ</div></div>
+                    </article>
+
+                    <article class="pricing-card">
+                        <div class="card-header">
+                            <h2>Couple 2</h2>
+                            <div class="card-price">2.200.000 đ</div>
+                        </div>
                         <div class="card-body">
                             <ul>
-                                <li><span class="focus-text">Chụp 2 Concept & 2 Bộ trang phục</span></li>
+                                <li><span class="focus-text">Chụp 2 Concept &amp; 2 Bộ trang phục</span></li>
                                 <li>Tặng 2 ảnh 20x30 gỗ cao cấp</li>
                                 <li>Tặng 10 file ảnh chỉnh sửa</li>
                                 <li>Gửi lại toàn bộ file gốc</li>
                             </ul>
                         </div>
                         <div class="card-footer">
-                            <div class="note-item"><span class="note-icon">📌</span> Miễn phí makeup và hỗ trợ trang phục.</div>
+                            <div class="note-item"><span class="note-dot"></span><span>Miễn phí makeup và hỗ trợ trang phục.</span></div>
+                            <div class="card-cta">
+                                <a href="https://zalo.me/0964979815" target="_blank" rel="noopener noreferrer" class="btn-book">
+                                    <span>Tư vấn &amp; đặt lịch qua Zalo</span>
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                                </a>
+                            </div>
                         </div>
-                    </div>
+                    </article>
                 </div>
-            </div>
-
+            </section>
         </main>
+
+        <footer class="studio-footer">
+            &copy; Xuân Cương Studio &middot; Zalo 0964 979 815
+        </footer>
     </div>
 
-    <!-- SCRIPT CHUYỂN TRANG VÀ VUỐT (SWIPE TO BACK) -->
     <script>
-        function showCategory(categoryId) {
-            document.getElementById('view-home').style.display = 'none';
-            var views = document.getElementsByClassName('category-view');
-            for(var i = 0; i < views.length; i++) {
-                views[i].style.display = 'none';
-            }
-            document.getElementById(categoryId).style.display = 'block';
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
+        (function () {
+            const VALID_CATEGORIES = ['view-baby', 'view-giadinh', 'view-mebau', 'view-canhan', 'view-couple'];
+            const homeView = document.getElementById('view-home');
+            const stickyNav = document.getElementById('sticky-nav');
+            const backBtn = document.getElementById('btn-back-home');
+            const categoryViews = document.querySelectorAll('.category-view');
+            const quickTabs = document.querySelectorAll('.quick-tab');
+            const prefetchedUrls = new Set();
 
-        function showHome() {
-            var views = document.getElementsByClassName('category-view');
-            for(var i = 0; i < views.length; i++) {
-                views[i].style.display = 'none';
-            }
-            document.getElementById('view-home').style.display = 'flex';
-        }
-
-        let touchstartX = 0;
-        let touchstartY = 0;
-        let touchendX = 0;
-        let touchendY = 0;
-
-        const threshold = 60; 
-        const maxVertical = 50; 
-
-        window.addEventListener('touchstart', function(event) {
-            touchstartX = event.changedTouches[0].screenX;
-            touchstartY = event.changedTouches[0].screenY;
-        }, false);
-
-        window.addEventListener('touchend', function(event) {
-            touchendX = event.changedTouches[0].screenX;
-            touchendY = event.changedTouches[0].screenY;
-            handleSwipe();
-        }, false);
-
-        function handleSwipe() {
-            let homeView = document.getElementById('view-home');
-            
-            if (homeView.style.display === 'none') {
-                let diffX = touchendX - touchstartX;
-                let diffY = Math.abs(touchendY - touchstartY);
-
-                if (diffX > threshold && diffY < maxVertical && touchstartX < 80) {
-                    showHome();
+            function prefetchUrl(url) {
+                if (!url || prefetchedUrls.has(url)) return;
+                prefetchedUrls.add(url);
+                try {
+                    const link = document.createElement('link');
+                    link.rel = 'prefetch';
+                    link.href = url;
+                    link.as = 'document';
+                    document.head.appendChild(link);
+                } catch (e) {
+                    // Bỏ qua nếu trình duyệt không hỗ trợ prefetch
                 }
             }
-        }
+
+            function renderView(categoryId, updateHash) {
+                const isCategory = VALID_CATEGORIES.includes(categoryId);
+
+                if (!isCategory) {
+                    categoryViews.forEach(function (v) { v.classList.remove('is-active'); });
+                    stickyNav.style.display = 'none';
+                    homeView.style.display = 'block';
+                    if (updateHash && window.location.hash) {
+                        try {
+                            history.pushState(null, '', window.location.pathname + window.location.search);
+                        } catch (e) {
+                            window.location.hash = '';
+                        }
+                    }
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                    return;
+                }
+
+                homeView.style.display = 'none';
+                stickyNav.style.display = 'flex';
+
+                categoryViews.forEach(function (v) {
+                    v.classList.toggle('is-active', v.id === categoryId);
+                });
+
+                quickTabs.forEach(function (tab) {
+                    const active = tab.getAttribute('data-category') === categoryId;
+                    tab.classList.toggle('active', active);
+                    tab.setAttribute('aria-selected', active ? 'true' : 'false');
+                    if (active) {
+                        tab.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+                    }
+                });
+
+                // Khởi tạo prefetch cho các link ảnh mẫu thuộc danh mục đang mở
+                const activeSection = document.getElementById(categoryId);
+                if (activeSection) {
+                    activeSection.querySelectorAll('.ref-links a[href]').forEach(function (a) {
+                        prefetchUrl(a.href);
+                    });
+                }
+
+                if (updateHash) {
+                    const slug = '#' + categoryId.replace('view-', '');
+                    if (window.location.hash !== slug) {
+                        try {
+                            history.pushState({ categoryId: categoryId }, '', slug);
+                        } catch (e) {
+                            window.location.hash = slug;
+                        }
+                    }
+                }
+
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            function syncFromHash() {
+                const raw = (window.location.hash || '').replace(/^#/, '').trim();
+                const target = raw ? (raw.startsWith('view-') ? raw : 'view-' + raw) : '';
+                renderView(target, false);
+            }
+
+            // Gắn sự kiện click cho các nút chọn danh mục và thanh chuyển nhanh
+            document.querySelectorAll('[data-category]').forEach(function (el) {
+                el.addEventListener('click', function () {
+                    renderView(el.getAttribute('data-category'), true);
+                });
+            });
+
+            if (backBtn) {
+                backBtn.addEventListener('click', function () {
+                    renderView('', true);
+                });
+            }
+
+            // Warm-up kết nối khi người dùng di chuột hoặc chạm nhẹ vào liên kết ngoài
+            document.querySelectorAll('a[target="_blank"]').forEach(function (link) {
+                const warmUp = function () { prefetchUrl(link.href); };
+                link.addEventListener('pointerenter', warmUp, { once: true, passive: true });
+                link.addEventListener('touchstart', warmUp, { once: true, passive: true });
+            });
+
+            // Hỗ trợ nút Back trình duyệt & deep-link theo hash (#baby, #giadinh, ...)
+            window.addEventListener('hashchange', syncFromHash);
+            window.addEventListener('popstate', syncFromHash);
+
+            // Cử chỉ vuốt từ mép trái để quay lại trang chủ trên điện thoại
+            let touchStartX = 0;
+            let touchStartY = 0;
+
+            window.addEventListener('touchstart', function (event) {
+                if (event.changedTouches && event.changedTouches[0]) {
+                    touchStartX = event.changedTouches[0].screenX;
+                    touchStartY = event.changedTouches[0].screenY;
+                }
+            }, { passive: true });
+
+            window.addEventListener('touchend', function (event) {
+                if (!event.changedTouches || !event.changedTouches[0]) return;
+                if (homeView.style.display === 'none') {
+                    const diffX = event.changedTouches[0].screenX - touchStartX;
+                    const diffY = Math.abs(event.changedTouches[0].screenY - touchStartY);
+                    if (diffX > 65 && diffY < 50 && touchStartX < 70) {
+                        renderView('', true);
+                    }
+                }
+            }, { passive: true });
+
+            // Khởi tạo theo hash hiện tại (nếu có)
+            syncFromHash();
+        })();
     </script>
 </body>
 </html>
